@@ -1,0 +1,48 @@
+name: bf6stats
+description: "A new Flutter project."
+
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  cupertino_icons: ^1.0.8
+  flutter:
+    sdk: flutter
+  http: ^1.5.0
+  provider: ^6.1.5+1
+
+dev_dependencies:
+
+  flutter_lints: ^5.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+
+  fonts:
+    - family: bf
+      fonts:
+        - asset: assets/fonts/BF_TEXT_REGULAR.ttf
+          weight: 400
+    - family: bfDiplay
+      fonts:
+        - asset: assets/fonts/BF_HEADLINE_NARROW-BOLD.ttf
+          weight: 800
+    - family: bfsub
+      fonts:
+        - asset: assets/fonts/BF_SUB_HEADLINE_BOLD.ttf 
+          weight: 800
+    - family: bfmono
+      fonts:
+        - asset: assets/fonts/BF_MONO_BOOK.ttf
+          weight: 400
+
+
+
