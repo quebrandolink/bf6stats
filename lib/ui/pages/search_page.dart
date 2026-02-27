@@ -112,7 +112,7 @@ class _SearchPageState extends State<SearchPage> {
                         (player) => InkWell(
                           onTap: () async {
                             if (context.mounted) {
-                              viewModel.selectedPlayers = [player];
+                              viewModel.selectedPlayer = player;
                               await viewModel.fetchStats();
                               if (context.mounted) {
                                 Navigator.push(

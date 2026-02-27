@@ -31,7 +31,7 @@ class HomePage extends StatelessWidget {
                 ),
               ),
               const Text(
-                ' (Para LimaM13 do STPR por seu General)',
+                ' (Para LimaM13 e Morpheus98 do STPR por seu General)',
                 style: TextStyle(
                   height: .9,
                   fontSize: 15,

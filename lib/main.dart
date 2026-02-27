@@ -1,10 +1,15 @@
+import 'package:bf6stats/core/logging/logging.dart';
+import 'package:bf6stats/domain/interface/stats_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'data/http_repository.dart';
 import 'ui/pages/home_page.dart';
 import 'ui/view_models/stats_viewmodel.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  setupLogging();
   runApp(const MyApp());
 }
 
@@ -13,8 +18,13 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (context) => StatsViewModel(),
+    return MultiProvider(
+      providers: [
+        Provider<StatsRepository>(create: (context) => GametoolsRepository()),
+        ChangeNotifierProvider(
+          create: (context) => StatsViewModel(context.read<StatsRepository>()),
+        ),
+      ],
       child: MaterialApp(
         title: 'BATTLEFIELD 6 STATS',
         debugShowCheckedModeBanner: false,
